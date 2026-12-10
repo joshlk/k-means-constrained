@@ -26,9 +26,9 @@ jobs:
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build and test wheels
-        uses: pypa/cibuildwheel@v3.3.1
+        uses: pypa/cibuildwheel@v4.4.0
         env:
             # Build
             # NOTE: build dependencies are defined in pyproject.toml (including numpy version)
@@ -42,7 +42,7 @@ jobs:
             # Test
             CIBW_BEFORE_TEST: "python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt && python -m pip list"
             CIBW_TEST_COMMAND: "pytest {project}/tests"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           path: ./wheelhouse/*.whl
           name: ${{ matrix.os }}-${{ matrix.python }}
@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: build_wheels
     steps:
-      - uses: actions/upload-artifact/merge@v4
+      - uses: actions/upload-artifact/merge@v7
         with:
             name: wheels
             delete-merged: true
