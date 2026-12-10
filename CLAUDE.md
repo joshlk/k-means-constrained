@@ -111,7 +111,7 @@ Cython compiler directives: `language_level=3`, `embedsignature=True`, `freethre
 - **Framework:** pytest
 - **Test files:** `tests/test_k_means_constrained_.py` (core algorithm), `tests/test_kmeans_constrained_from_sklearn.py` (sklearn compatibility)
 - **CI matrix:** Ubuntu (x64+ARM), Windows, macOS (Intel+Apple Silicon) x Python 3.10-3.14
-- **CI tool:** `cibuildwheel` v3.0.0 — builds and tests wheels across platforms
+- **CI tool:** `cibuildwheel` v4.4.0 — builds and tests wheels across platforms
 - **CI triggers:** push to master, PRs, weekly schedule (Thursday 1 AM UTC), manual dispatch
 - **Note:** musllinux is skipped (ortools compatibility). Free-threaded (cp314t) wheels are built and tested on Linux only (ortools has no free-threaded macOS/Windows wheels).
 
