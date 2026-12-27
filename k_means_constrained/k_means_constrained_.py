@@ -700,11 +700,11 @@ class KMeansConstrained(KMeans):
             size_max = self.size_max
 
         n_clusters = self.n_clusters
-        n_samples = X.shape[0]
 
         check_is_fitted(self, 'cluster_centers_')
 
         X = self._check_test_data(X)
+        n_samples = X.shape[0]
 
         # Allocate memory to store the distances for each sample to its
         # closer center for reallocation in case of ties

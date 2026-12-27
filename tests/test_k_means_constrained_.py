@@ -136,6 +136,19 @@ def test_KMeansConstrained():
     assert (cluster_size < size_min).sum() == 0
 
 
+@pytest.mark.parametrize('container', [list, tuple])
+def test_KMeansConstrained_predict_array_like(container):
+    X = np.array([[0.0], [1.0], [9.0], [10.0]])
+    clf = KMeansConstrained(
+        n_clusters=2, size_min=2, size_max=2,
+        init=np.array([[0.0], [9.0]]), n_init=1, random_state=0,
+    ).fit(X)
+
+    np.testing.assert_array_equal(
+        clf.predict(container(X.tolist())), [0, 0, 1, 1]
+    )
+
+
 def test_KMeansConstrained_predict_method():
     X = np.array([
         [0, 0],
